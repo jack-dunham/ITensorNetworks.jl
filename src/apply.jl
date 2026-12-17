@@ -71,23 +71,23 @@ function simple_update_bp_full(
     @assert all(ndims(env) == 2 for env in vcat(envs_v1, envs_v2))
     sqrt_envs_v1 = [
         ITensorsExtensions.map_eigvals(
-                sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
-            ) for env in envs_v1
+            sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
+        ) for env in envs_v1
     ]
     sqrt_envs_v2 = [
         ITensorsExtensions.map_eigvals(
-                sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
-            ) for env in envs_v2
+            sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
+        ) for env in envs_v2
     ]
     inv_sqrt_envs_v1 = [
         ITensorsExtensions.map_eigvals(
-                inv ∘ sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
-            ) for env in envs_v1
+            inv ∘ sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
+        ) for env in envs_v1
     ]
     inv_sqrt_envs_v2 = [
         ITensorsExtensions.map_eigvals(
-                inv ∘ sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
-            ) for env in envs_v2
+            inv ∘ sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
+        ) for env in envs_v2
     ]
     ψᵥ₁ᵥ₂_tn = [ψ[v⃗[1]]; ψ[v⃗[2]]; sqrt_envs_v1; sqrt_envs_v2]
     ψᵥ₁ᵥ₂ = contract(ψᵥ₁ᵥ₂_tn; sequence = contraction_sequence(ψᵥ₁ᵥ₂_tn; alg = "optimal"))
@@ -128,23 +128,23 @@ function simple_update_bp(
     @assert all(ndims(env) == 2 for env in vcat(envs_v1, envs_v2))
     sqrt_envs_v1 = [
         ITensorsExtensions.map_eigvals(
-                sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
-            ) for env in envs_v1
+            sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
+        ) for env in envs_v1
     ]
     sqrt_envs_v2 = [
         ITensorsExtensions.map_eigvals(
-                sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
-            ) for env in envs_v2
+            sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
+        ) for env in envs_v2
     ]
     inv_sqrt_envs_v1 = [
         ITensorsExtensions.map_eigvals(
-                inv ∘ sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
-            ) for env in envs_v1
+            inv ∘ sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
+        ) for env in envs_v1
     ]
     inv_sqrt_envs_v2 = [
         ITensorsExtensions.map_eigvals(
-                inv ∘ sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
-            ) for env in envs_v2
+            inv ∘ sqrt, env, inds(env)[1], inds(env)[2]; cutoff, ishermitian = true
+        ) for env in envs_v2
     ]
     ψᵥ₁ = contract([ψ[v⃗[1]]; sqrt_envs_v1])
     ψᵥ₂ = contract([ψ[v⃗[2]]; sqrt_envs_v2])
